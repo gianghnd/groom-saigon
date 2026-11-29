@@ -1,0 +1,46 @@
+GROOM SÀI GÒN — WEBSITE
+=======================
+
+CẤU TRÚC
+  index.html            Trang tiếng Việt (trang chủ)
+  en/index.html         Trang tiếng Anh
+  assets/css/style.css  Giao diện (màu, font, bố cục)
+  assets/js/main.js     Menu mobile, lọc thợ theo gu, gửi form đặt lịch
+  assets/img/           Logo, favicon, ảnh Hoàng Đức, ảnh minh hoạ lookbook (looks/)
+
+1) ĐƯA LÊN INTERNET (chọn 1 cách)
+  a. Netlify (miễn phí, nhanh nhất)
+     - Vào https://app.netlify.com/drop
+     - Kéo thả cả thư mục "groom-saigon" vào trang → có link ngay.
+     - Gắn tên miền riêng: Site settings > Domain management.
+  b. Hosting cPanel / hosting Việt Nam
+     - Mở File Manager > public_html, upload toàn bộ nội dung bên trong thư mục "groom-saigon"
+       (index.html phải nằm ngay trong public_html).
+  c. GitHub Pages / Vercel / Cloudflare Pages: upload thư mục như một website tĩnh, không cần build.
+
+2) THAY THÔNG TIN CÒN TRONG NGOẶC VUÔNG [ ... ]
+  Mở index.html và en/index.html bằng trình soạn thảo (VS Code, Notepad...), dùng Tìm & Thay thế:
+  - [0900 000 000] và 0900000000  → số điện thoại thật
+  - https://zalo.me/0900000000    → link Zalo thật
+  - instagram.com/groomsaigon, facebook.com/groomsaigon → link mạng xã hội thật
+  - [Số nhà, tên đường], [Phường], [Thứ 2 – Chủ nhật], [09:00 – 20:00]
+  - [Giá đã / chưa gồm VAT], [tháng/năm], câu hỏi "đặt lịch trước bao lâu"
+  - https://groomsaigon.com → tên miền thật (dùng cho Google & chia sẻ Facebook/Zalo)
+  - https://maps.google.com/?q=Groom+Sai+Gon → link Google Maps của tiệm
+
+3) BẬT FORM ĐẶT LỊCH (miễn phí)
+  - Đăng ký https://formspree.io, tạo form mới với email nhận lịch.
+  - Copy mã form (dạng xyzabcd) và thay "YOUR_FORM_ID" trong cả 2 file html.
+  - Khi chưa thay, nút gửi sẽ nhắc khách gọi điện / nhắn Zalo.
+
+4) THAY ẢNH
+  - Ảnh lookbook: thay file trong assets/img/looks/ (có thể dùng .jpg — nhớ đổi đuôi trong html,
+    ví dụ looks/waves.svg → looks/waves.jpg). Ảnh dọc tỉ lệ 4:5, rộng ~900px là đẹp.
+  - Ảnh thợ: thêm file vào assets/img/ rồi thay khối <div class="avatar">...</div> của thợ đó bằng
+    <img src="assets/img/ten-file.jpg" alt="Tên thợ" loading="lazy">   (trang EN: ../assets/img/...)
+  - Ảnh khi chia sẻ link: assets/img/og-image.jpg (1200×630).
+
+5) LƯU Ý
+  - Tên 5 thợ (Minh Thư, Bảo Ngọc, Khánh Linh, Gia Hân, Quốc Bảo) là tên mẫu — đổi theo đội thật.
+  - Bảng giá là giá tham khảo, cập nhật lại trước khi công bố.
+  - Sửa nội dung nhớ sửa cả 2 bản Việt & Anh.
