@@ -236,3 +236,95 @@ section[id],footer[id]{scroll-margin-top:84px}
 .contact-list a.online{background:var(--rose);color:#fff}.contact-list a.online svg{color:#fff}
 #prices .menu-cat{background:#fff;border:1px solid var(--blush-2)}
 #book .form,#book .contact-list a:not(.online){background:var(--ivory)}
+
+/* ===== v3 — UX fixes: anchor offset, active nav, mobile ===== */
+:root{--hdr:78px;--pad:96px}
+.section{padding:var(--pad) 0}
+/* land the section heading just under the sticky header instead of leaving a big gap */
+section[id],footer[id]{scroll-margin-top:calc(var(--hdr) - var(--pad) + 20px)}
+#top{scroll-margin-top:var(--hdr)}
+footer[id]{scroll-margin-top:var(--hdr)}
+.nav-links a.active{color:var(--rose)}
+.nav-links a.active::after{content:"";display:block;height:2px;background:var(--rose);border-radius:2px;margin-top:4px}
+@media (max-width:960px){
+  :root{--hdr:69px}
+  .nav-links a.active::after{display:none}
+  .nav-links a.active{font-weight:600}
+}
+.swipe-hint{display:none;font-size:12px;color:var(--muted);margin:-14px 0 14px;letter-spacing:.04em}
+@media (max-width:640px){
+  :root{--pad:60px}
+  .container{padding-left:20px;padding-right:20px}
+  :root{--hdr:65px}
+  .nav{padding-top:10px;padding-bottom:10px}
+  .h2{font-size:clamp(34px,9vw,44px)}
+  .head-center{margin-bottom:28px;gap:10px}
+  .head-split{margin-bottom:24px;gap:12px}
+  .lead{font-size:15px}
+  .topbar{font-size:12px;padding:7px 12px}
+  .brand img{width:38px;height:38px}
+  .brand-name{font-size:24px}
+  .lang a{padding:6px 10px;min-width:36px}
+  /* hero */
+  .hero{padding:36px 0 52px}
+  .hero-grid{gap:32px}
+  .hero-copy{gap:18px}
+  .h1{font-size:clamp(58px,17vw,76px)}
+  .actions .btn{flex:1 1 140px}
+  .stats{gap:18px;justify-content:space-between}
+  .stats b{font-size:24px}
+  .hero-media .arch{max-width:300px}
+  .float-card{left:8px;bottom:16px;padding:10px 14px}
+  .float-card strong{font-size:18px}
+  /* swipe rows instead of very long stacks */
+  .looks,.svc-grid,.offers{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:20px}
+  .looks::-webkit-scrollbar,.svc-grid::-webkit-scrollbar,.offers::-webkit-scrollbar{display:none}
+  .looks>*,.svc-grid>*,.offers>*{scroll-snap-align:start}
+  .offers{grid-auto-columns:86%}
+  .swipe-hint{display:block}
+  .look figcaption b{font-size:22px}
+  .svc-body h3{font-size:22px}
+  .offer{padding:28px 24px}
+  .offer h3{font-size:26px}
+  .offer-price{font-size:28px}
+  /* cards */
+  .grid-3{gap:14px}
+  .card{padding:24px 22px}
+  /* founder */
+  .founder{gap:28px}
+  .founder figure .arch{max-width:300px}
+  .founder-copy{gap:14px}
+  .founder-copy .big{font-size:17px}
+  /* team: two columns */
+  .filters{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:0 -20px 28px;padding:0 20px 4px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:none;padding:8px 16px}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .member{padding:8px 8px 14px;gap:8px}
+  .member-body{padding:0 4px;gap:4px}
+  .member-top{flex-direction:column;align-items:flex-start;gap:0}
+  .member h3{font-size:20px}
+  .level{font-size:10px}
+  .member p{font-size:13px;line-height:1.45}
+  .member .gu{font-size:12px;padding-top:6px}
+  .avatar b{font-size:44px}
+  .avatar small{font-size:9px;letter-spacing:.14em;text-align:center}
+  /* prices */
+  .legend{margin:-16px 0 24px;gap:10px 16px}
+  .menu{gap:14px}
+  .row{padding:8px 0;font-size:15px}
+  /* ritual */
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+  .step span{font-size:32px}
+  .step h3{font-size:16px}
+  .step p{font-size:14px}
+  /* faq + forms */
+  .faq details{padding:16px 18px}
+  .faq summary{font-size:16px}
+  .book{gap:28px}
+  .form{gap:14px}
+  .visit{gap:24px}
+  .map-art{min-height:220px}
+  .footer-grid{padding-top:48px;gap:28px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer-grid>div:first-child{grid-column:1/-1}
+}

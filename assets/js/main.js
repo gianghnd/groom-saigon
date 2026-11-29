@@ -69,6 +69,22 @@
     });
   }
 
+  // Highlight the menu item for the section in view
+  var navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+  if ('IntersectionObserver' in window && navLinks.length) {
+    var map = {};
+    navLinks.forEach(function (a) { var el = document.querySelector(a.getAttribute('href')); if (el) map[el.id] = a; });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && map[en.target.id]) {
+          navLinks.forEach(function (a) { a.classList.remove('active'); a.removeAttribute('aria-current'); });
+          map[en.target.id].classList.add('active'); map[en.target.id].setAttribute('aria-current', 'true');
+        }
+      });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    Object.keys(map).forEach(function (id) { spy.observe(document.getElementById(id)); });
+  }
+
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();
