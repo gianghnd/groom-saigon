@@ -185,7 +185,7 @@ p{margin:0}
 
 /* floating book button (mobile) */
 .fab{display:none}
-@media (max-width:640px){
+@media (max-width:760px){
   .section{padding:72px 0}
   .hero{padding:48px 0 64px}
   .form{padding:24px}
@@ -252,7 +252,7 @@ footer[id]{scroll-margin-top:var(--hdr)}
   .nav-links a.active{font-weight:600}
 }
 .swipe-hint{display:none;font-size:12px;color:var(--muted);margin:-14px 0 14px;letter-spacing:.04em}
-@media (max-width:640px){
+@media (max-width:760px){
   :root{--pad:60px}
   .container{padding-left:20px;padding-right:20px}
   :root{--hdr:65px}
@@ -277,10 +277,10 @@ footer[id]{scroll-margin-top:var(--hdr)}
   .float-card{left:8px;bottom:16px;padding:10px 14px}
   .float-card strong{font-size:18px}
   /* swipe rows instead of very long stacks */
-  .looks,.svc-grid,.offers{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:20px}
+  .looks,.svc-grid,.offers{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(80%,340px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:20px}
   .looks::-webkit-scrollbar,.svc-grid::-webkit-scrollbar,.offers::-webkit-scrollbar{display:none}
   .looks>*,.svc-grid>*,.offers>*{scroll-snap-align:start}
-  .offers{grid-auto-columns:86%}
+  .offers{grid-auto-columns:min(86%,360px)}
   .swipe-hint{display:block}
   .look figcaption b{font-size:22px}
   .svc-body h3{font-size:22px}
@@ -299,7 +299,7 @@ footer[id]{scroll-margin-top:var(--hdr)}
   .filters{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:0 -20px 28px;padding:0 20px 4px;scrollbar-width:none}
   .filters::-webkit-scrollbar{display:none}
   .filters button{flex:none;padding:8px 16px}
-  .team{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .team{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
   .member{padding:8px 8px 14px;gap:8px}
   .member-body{padding:0 4px;gap:4px}
   .member-top{flex-direction:column;align-items:flex-start;gap:0}
@@ -328,3 +328,72 @@ footer[id]{scroll-margin-top:var(--hdr)}
   .footer-grid{padding-top:48px;gap:28px;grid-template-columns:repeat(2,minmax(0,1fr))}
   .footer-grid>div:first-child{grid-column:1/-1}
 }
+
+/* ===== v4 — notch / Dynamic Island / home bar, foldables, iPhone Duo, very narrow cover screens ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+/* safe areas (viewport-fit=cover) */
+.site-header .nav,.topbar{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.container{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+.fab{bottom:calc(14px + env(safe-area-inset-bottom));left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right))}
+.copyright{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+@media (max-width:760px){
+  .container{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+  .footer{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+/* hover effects only on devices that really hover */
+@media (hover:none){.svc:hover{transform:none}}
+/* tablets, unfolded foldables & iPhone Duo inner screen (approx. 600–1024px) */
+@media (min-width:761px) and (max-width:1024px){
+  :root{--pad:80px}
+  .looks{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .team{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .offers{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .offer{padding:28px 22px}.offer h3{font-size:24px}.offer-price{font-size:28px}
+  .menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .menu-cat{padding:26px 22px 18px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .h1{font-size:clamp(64px,9vw,96px)}
+}
+/* square-ish open foldables in portrait: keep hero side by side when there is room */
+@media (min-width:600px) and (max-width:1024px) and (max-aspect-ratio:5/4){
+  .hero-grid{grid-template-columns:1.1fr .9fr;gap:32px}
+  .founder{grid-template-columns:.9fr 1.1fr;gap:36px}
+}
+/* very narrow cover screens (Galaxy Z Fold cover ~280–344px) */
+@media (max-width:360px){
+  .container{padding-left:16px;padding-right:16px}
+  .site-header .nav{padding-left:14px;padding-right:14px;gap:8px}
+  .brand{gap:8px}.brand img{width:32px;height:32px}.brand-name{font-size:21px}.brand-sub{font-size:8px;letter-spacing:.3em}
+  .nav-right{gap:8px}.lang a{padding:5px 7px;min-width:30px;font-size:12px}
+  .menu-toggle{width:40px;height:40px}
+  .h1{font-size:52px}
+  .stats{gap:12px}.stats b{font-size:20px}
+  .team{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .form{padding:18px}
+  .menu-cat{padding:20px 16px 14px}
+  .row{gap:4px 8px;font-size:14px;flex-wrap:wrap}
+  .row .dots{display:none}
+  .row .price{margin-left:auto}
+  .looks,.svc-grid,.offers,.filters{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;scroll-padding-inline:16px}
+  .looks,.svc-grid,.offers{grid-auto-columns:84%}
+}
+/* landscape phones: shorter hero */
+@media (max-height:500px) and (orientation:landscape){
+  .hero{padding:28px 0 40px}
+  .hero-media .arch{max-width:260px}
+  .fab{display:none}
+}
+/* dual-screen devices with a physical hinge: keep text off the fold */
+@media (horizontal-viewport-segments:2){
+  .hero-grid,.founder,.book,.visit{grid-template-columns:env(viewport-segment-width 0 0) env(viewport-segment-width 1 0);column-gap:calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0));max-width:none;padding-left:0;padding-right:0}
+  .hero-copy,.founder-copy,.book-copy,.visit-card{padding:0 24px}
+}
+/* floating Book button: only after the hero buttons scroll away, hidden over the booking form */
+.fab{transition:opacity .25s,transform .25s}
+.fab.is-hidden{opacity:0;transform:translateY(24px);pointer-events:none}
+.actions .btn{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.fab{transition:none}}

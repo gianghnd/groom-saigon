@@ -85,6 +85,18 @@
     Object.keys(map).forEach(function (id) { spy.observe(document.getElementById(id)); });
   }
 
+  // Floating "Book" button: hide while the hero buttons or the booking form are on screen
+  var fab = document.querySelector('.fab');
+  if (fab && 'IntersectionObserver' in window) {
+    var seen = new Set();
+    fab.classList.add('is-hidden');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) seen.add(en.target); else seen.delete(en.target); });
+      fab.classList.toggle('is-hidden', seen.size > 0);
+    });
+    ['.hero .actions', '#book'].forEach(function (sel) { var el = document.querySelector(sel); if (el) io.observe(el); });
+  }
+
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();
